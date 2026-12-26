@@ -1,5 +1,5 @@
-import { CHIPS, Loader, MEGABYTE, detect, flash, keepsData, readFirmware } from "./loader.js?v=5df9a7201e";
-import { checkSite, fillInfo } from "./site.js?v=5df9a7201e";
+import { CHIPS, Loader, MEGABYTE, detect, flash, keepsData, readFirmware } from "./loader.js?v=d61f052042";
+import { checkSite, fillInfo } from "./site.js?v=d61f052042";
 
 const $ = (id) => document.getElementById(id);
 let loader = null;
@@ -7,6 +7,8 @@ let board = null;
 let bytes = null;
 let firmware = null;
 let busy = false;
+const NO_FILE = ["Name", "For", "Build", "Size", "SHA-256"].map((name) => [name, "-"]);
+let fileRows = NO_FILE;
 
 function say(message, kind = "") {
   $("message").textContent = message;
@@ -16,9 +18,8 @@ function say(message, kind = "") {
 
 function show() {
   const uf2 = firmware?.kind === "uf2";
-  $("noBoard").hidden = Boolean(board);
-  $("noFile").hidden = Boolean(firmware);
-  fillInfo("boardInfo", board ? [["Type", CHIPS[board.chip]], ["Firmware", board.empty ? "Empty" : board.name || "Unknown"], ["Build", board.version || "Unknown"]] : []);
+  fillInfo("boardInfo", [["Type", board ? CHIPS[board.chip] : "-"], ["Firmware", !board ? "-" : board.empty ? "Empty" : board.name || "Unknown"], ["Build", board?.version || "-"]]);
+  fillInfo("fileInfo", fileRows);
   $("pico").hidden = !uf2;
   $("flash").hidden = uf2;
   $("flash").textContent = board && firmware && !uf2 && keepsData(board, bytes) ? "Update firmware" : "Flash firmware";
@@ -78,7 +79,7 @@ $("detect").addEventListener("click", async () => {
 $("file").addEventListener("change", async () => {
   const file = $("file").files[0];
   bytes = firmware = null;
-  fillInfo("fileInfo", []);
+  fileRows = NO_FILE;
   say("");
   show();
   if (!file) return;
@@ -89,7 +90,7 @@ $("file").addEventListener("change", async () => {
     const hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data)), (b) => b.toString(16).padStart(2, "0")).join("");
     if ($("file").files[0] !== file) return; // another file was chosen in the meantime
     [bytes, firmware] = [data, found];
-    fillInfo("fileInfo", [["Name", file.name], ["For", found.board], ["Build", found.version || "Unknown"], ["Size", `${Math.ceil(data.length / 1024)} KB`], ["SHA-256", hash.match(/.{8}/g).join(" ")]]);
+    fileRows = [["Name", file.name], ["For", found.board], ["Build", found.version || "-"], ["Size", `${Math.ceil(data.length / 1024)} KB`], ["SHA-256", hash.match(/.{8}/g).join(" ")]];
     $("drive").textContent = found.drive || "";
     $("uf2Name").textContent = file.name;
   } catch (err) {
@@ -132,6 +133,7 @@ for (const type of ["dragover", "drop"]) {
 }
 if (!await checkSite("NzKey Flash")) {
   $("app").hidden = $("source").hidden = $("sourceLink").hidden = true;
-} else if (!navigator.serial) say("This browser cannot flash ESP32 boards. Open this page in Chrome or Edge on a computer.", "bad");
-show();
-$("main").classList.remove("loading");
+} else {
+  if (!navigator.serial) say("This browser cannot flash ESP32 boards. Open this page in Chrome or Edge on a computer.", "bad");
+  show();
+}

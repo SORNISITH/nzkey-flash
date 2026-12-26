@@ -8,13 +8,13 @@
   <meta name="referrer" content="no-referrer" />
   <title>NzKey Flash</title>
   <link rel="icon" href="data:," />
-  <link rel="stylesheet" href="style.css?v=5df9a7201e" />
-  <link rel="stylesheet" href="flash.css?v=5df9a7201e" />
-  <link rel="modulepreload" href="app.js?v=5df9a7201e" />
-  <link rel="modulepreload" href="release.js?v=5df9a7201e" />
-  <link rel="modulepreload" href="site.js?v=5df9a7201e" />
-  <link rel="modulepreload" href="loader.js?v=5df9a7201e" />
-  <link rel="modulepreload" href="crypto.js?v=5df9a7201e" />
+  <link rel="stylesheet" href="style.css?v=d61f052042" />
+  <link rel="stylesheet" href="flash.css?v=d61f052042" />
+  <link rel="modulepreload" href="app.js?v=d61f052042" />
+  <link rel="modulepreload" href="release.js?v=d61f052042" />
+  <link rel="modulepreload" href="site.js?v=d61f052042" />
+  <link rel="modulepreload" href="loader.js?v=d61f052042" />
+  <link rel="modulepreload" href="crypto.js?v=d61f052042" />
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" class="defs">
@@ -33,7 +33,7 @@
 </svg>
 <header><h1>NzKey Flash</h1><a id="badge" href="#about">Checking</a><a id="other" class="button" href="https://sornisith.github.io/nzkey-vault/"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3M4 10h16v11H4zM12 14v3"/></svg>NzKey Vault</a><p>Your file stays on this computer.</p><a id="sourceLink" href="#source"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-7 3-11.2 6.2"/></svg>Source code</a></header>
 <noscript><p class="msg bad">This page needs JavaScript.</p></noscript>
-<main id="main" class="loading">
+<main id="main">
   <div id="status" hidden>
     <p class="msg" id="message" role="status"></p>
     <progress id="progress" max="1" value="0" aria-label="Progress" hidden></progress>
@@ -42,21 +42,19 @@
   <aside>
     <svg class="art" width="220" height="76" viewBox="0 0 260 90" aria-hidden="true"><use href="#keyArt"/></svg>
     <h2>Board</h2>
-    <p class="note" id="noBoard">Not connected.</p>
-    <dl id="boardInfo"></dl>
+    <dl id="boardInfo"><div><dt>Type</dt><dd>-</dd></div><div><dt>Firmware</dt><dd>-</dd></div><div><dt>Build</dt><dd>-</dd></div></dl>
     <h2>Firmware file</h2>
-    <p class="note" id="noFile">No file chosen.</p>
-    <dl id="fileInfo"></dl>
+    <dl id="fileInfo"><div><dt>Name</dt><dd>-</dd></div><div><dt>For</dt><dd>-</dd></div><div><dt>Build</dt><dd>-</dd></div><div><dt>Size</dt><dd>-</dd></div><div><dt>SHA-256</dt><dd>-</dd></div></dl>
   </aside>
   <div id="content">
     <section id="connect">
       <h2>1. Detect the board</h2>
       <p>For ESP32-S3 and ESP32-S2. Unplug the board, hold its <strong>BOOT</strong> button (also marked 0), plug it in and release the button. For a Pico or Pico 2, go to step 2.</p>
-      <button id="detect" class="primary">Detect board</button>
+      <button id="detect" class="primary" disabled>Detect board</button>
     </section>
     <section>
       <h2>2. Flash or update</h2>
-      <label>Firmware file: .bin for ESP32, .uf2 for Pico (choose or drop it here)<input id="file" type="file" accept=".bin,.uf2" /></label>
+      <label>Firmware file: .bin for ESP32, .uf2 for Pico (choose or drop it here)<input id="file" type="file" accept=".bin,.uf2" disabled /></label>
       <button id="flash" class="primary" disabled>Flash firmware</button>
       <div id="pico" hidden>
         <p>A Pico shows up as a USB drive, so you copy the file yourself:</p>
@@ -77,8 +75,8 @@
   </div>
 
   <section id="about">
-    <h2 id="siteTitle"></h2>
-    <p id="siteText"></p>
+    <h2 id="siteTitle">Checking this website...</h2>
+    <p id="siteText">The page compares its signature and its address. This takes a moment.</p>
     <dl id="siteInfo"></dl>
     <p class="note" id="siteNote"><strong>Always check the address bar.</strong> A fake website can copy this page and this text, but not the address.</p>
   </section>
@@ -98,6 +96,6 @@
     <p class="note"><strong>Privacy you can check:</strong> the first lines of the page tell the browser to block every connection (<code>connect-src 'none'</code>). Right-click the page and choose View page source to see it. License: <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL v3</a>.</p>
   </section>
 </main>
-<script type="module" src="app.js?v=5df9a7201e"></script>
+<script type="module" src="app.js?v=d61f052042"></script>
 </body>
 </html>

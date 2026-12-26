@@ -1,9 +1,9 @@
 /* Added to style.css, which is the same as in NzKey Vault. */
-#content>section{background:#fff;border:1px solid var(--line);border-top:4px solid #a9bac3;padding:13px;display:grid;gap:9px;justify-items:start}
-#content h2{font-size:22px}
+#content>section{background:#fff;border:1px solid var(--line);padding:13px;display:grid;gap:9px;justify-items:start}
 #content p{max-width:62ch}
-#status{margin-bottom:12px}#status .msg{margin:0}
-progress{display:block;width:100%;height:14px;margin-top:6px;accent-color:var(--accent)}
+#status{border:0;background:#fff}#status .msg{margin:0;border:1px solid currentColor;border-left-width:5px}
+progress{display:block;width:100%;height:14px;accent-color:var(--accent)}
 ol{margin:6px 0 0;padding-left:22px}
 .danger{color:var(--red);border-color:var(--red)}.danger:hover:enabled{background:var(--red);border-color:var(--red);color:#fff}
 input:disabled{opacity:.55;cursor:default}
+#fileInfo div:last-child{min-height:84px}#content h2+p{margin-top:-5px}
