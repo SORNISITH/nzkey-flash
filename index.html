@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- connect-src 'none': the browser itself blocks this page from sending anything -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>NzKey Flash</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css?v=5df9a7201e" />
+  <link rel="stylesheet" href="flash.css?v=5df9a7201e" />
+  <link rel="modulepreload" href="app.js?v=5df9a7201e" />
+  <link rel="modulepreload" href="release.js?v=5df9a7201e" />
+  <link rel="modulepreload" href="site.js?v=5df9a7201e" />
+  <link rel="modulepreload" href="loader.js?v=5df9a7201e" />
+  <link rel="modulepreload" href="crypto.js?v=5df9a7201e" />
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" class="defs">
+  <defs>
+    <linearGradient id="body" x2="0" y2="1"><stop stop-color="#3a6072"/><stop offset=".35" stop-color="#1c3a48"/><stop offset="1" stop-color="#0c1d26"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#cfd9de"/><stop offset="1" stop-color="#a3b2bb"/></linearGradient>
+  </defs>
+  <symbol id="keyArt" viewBox="0 0 260 90">
+    <rect x="2" y="22" width="62" height="46" fill="url(#metal)" stroke="#8a9ba6" stroke-width="2"/>
+    <rect x="16" y="33" width="13" height="8" fill="#8a9ba6"/><rect x="16" y="49" width="13" height="8" fill="#8a9ba6"/>
+    <rect x="62" y="7" width="194" height="76" rx="4" fill="url(#body)"/><path d="M66 9h186" stroke="#7fa3b3" stroke-width="2"/>
+    <circle cx="150" cy="45" r="22" fill="none" stroke="#5cc9e4" stroke-width="3"/>
+    <circle cx="150" cy="45" r="14" fill="#28505f"/>
+    <circle cx="230" cy="45" r="8" fill="#fff"/>
+  </symbol>
+</svg>
+<header><h1>NzKey Flash</h1><a id="badge" href="#about">Checking</a><a id="other" class="button" href="https://sornisith.github.io/nzkey-vault/"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V7a4 4 0 0 1 8 0v3M4 10h16v11H4zM12 14v3"/></svg>NzKey Vault</a><p>Your file stays on this computer.</p><a id="sourceLink" href="#source"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-7 3-11.2 6.2"/></svg>Source code</a></header>
+<noscript><p class="msg bad">This page needs JavaScript.</p></noscript>
+<main id="main" class="loading">
+  <div id="status" hidden>
+    <p class="msg" id="message" role="status"></p>
+    <progress id="progress" max="1" value="0" aria-label="Progress" hidden></progress>
+  </div>
+  <div id="app">
+  <aside>
+    <svg class="art" width="220" height="76" viewBox="0 0 260 90" aria-hidden="true"><use href="#keyArt"/></svg>
+    <h2>Board</h2>
+    <p class="note" id="noBoard">Not connected.</p>
+    <dl id="boardInfo"></dl>
+    <h2>Firmware file</h2>
+    <p class="note" id="noFile">No file chosen.</p>
+    <dl id="fileInfo"></dl>
+  </aside>
+  <div id="content">
+    <section id="connect">
+      <h2>1. Detect the board</h2>
+      <p>For ESP32-S3 and ESP32-S2. Unplug the board, hold its <strong>BOOT</strong> button (also marked 0), plug it in and release the button. For a Pico or Pico 2, go to step 2.</p>
+      <button id="detect" class="primary">Detect board</button>
+    </section>
+    <section>
+      <h2>2. Flash or update</h2>
+      <label>Firmware file: .bin for ESP32, .uf2 for Pico (choose or drop it here)<input id="file" type="file" accept=".bin,.uf2" /></label>
+      <button id="flash" class="primary" disabled>Flash firmware</button>
+      <div id="pico" hidden>
+        <p>A Pico shows up as a USB drive, so you copy the file yourself:</p>
+        <ol>
+          <li>Unplug the board.</li>
+          <li>Hold its <strong>BOOTSEL</strong> button and plug it in. A drive named <strong id="drive"></strong> opens.</li>
+          <li>Copy <strong id="uf2Name"></strong> to that drive. The drive closes by itself when it is finished.</li>
+        </ol>
+      </div>
+      <p class="note"><strong>Only use a file from someone you trust.</strong> This page checks the type of the file, not who made it. Compare the SHA-256 with the one your seller gave you.</p>
+    </section>
+    <section>
+      <h2>3. Erase</h2>
+      <p>Deletes the firmware, all passkeys, 2-step codes and settings on an ESP32 board. You do not need this for an update.</p>
+      <button id="erase" class="danger" disabled>Erase board</button>
+    </section>
+  </div>
+  </div>
+
+  <section id="about">
+    <h2 id="siteTitle"></h2>
+    <p id="siteText"></p>
+    <dl id="siteInfo"></dl>
+    <p class="note" id="siteNote"><strong>Always check the address bar.</strong> A fake website can copy this page and this text, but not the address.</p>
+  </section>
+
+  <section id="source">
+    <h2>Source code of this website</h2>
+    <p>This is the complete code that runs on this page. It is not compressed or hidden, so anyone can read and check it. The firmware of the key is not part of it.</p>
+    <ul id="files">
+      <li><a href="app.js" target="_blank" rel="noopener">app.js</a><span>The page: buttons and messages</span></li>
+      <li><a href="loader.js" target="_blank" rel="noopener">loader.js</a><span>Reads the firmware file, and flashes or erases the board</span></li>
+      <li><a href="site.js" target="_blank" rel="noopener">site.js</a><span>The official tag and the check of this website</span></li>
+      <li><a href="crypto.js" target="_blank" rel="noopener">crypto.js</a><span>Encryption helpers</span></li>
+      <li><a href="style.css" target="_blank" rel="noopener">style.css</a><span>Colors and layout</span></li>
+      <li><a href="flash.css" target="_blank" rel="noopener">flash.css</a><span>Layout of this page</span></li>
+    </ul>
+    <a id="repo" class="button" target="_blank" rel="noopener" hidden><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-7 3-11.2 6.2"/></svg>View on GitHub</a>
+    <p class="note"><strong>Privacy you can check:</strong> the first lines of the page tell the browser to block every connection (<code>connect-src 'none'</code>). Right-click the page and choose View page source to see it. License: <a href="LICENSE" target="_blank" rel="noopener">GNU AGPL v3</a>.</p>
+  </section>
+</main>
+<script type="module" src="app.js?v=5df9a7201e"></script>
+</body>
+</html>
