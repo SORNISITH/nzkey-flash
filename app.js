@@ -1,5 +1,5 @@
-import { CHIPS, Loader, MEGABYTE, detect, flash, keepsData, readFirmware } from "./loader.js?v=d61f052042";
-import { checkSite, fillInfo } from "./site.js?v=d61f052042";
+import { CHIPS, Loader, MEGABYTE, detect, flash, keepsData, readFirmware } from "./loader.js?v=edcb5d9078";
+import { checkSite, fillInfo } from "./site.js?v=edcb5d9078";
 
 const $ = (id) => document.getElementById(id);
 let loader = null;

@@ -1,6 +1,6 @@
 // The official tag, the same on every NzKey website.
-import signed from "./release.js?v=d61f052042";
-import { base64ToBytes, sha256, toHex } from "./crypto.js?v=d61f052042";
+import signed from "./release.js?v=edcb5d9078";
+import { base64ToBytes, sha256, toHex } from "./crypto.js?v=edcb5d9078";
 
 const $ = (id) => document.getElementById(id);
 
